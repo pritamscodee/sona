@@ -1,0 +1,47 @@
+README.md
+  s_069a168317d1d5::t_8faf2bcbd21f40 19-20,54,194,208,215,218-219,222-224,226-228,230,234
+src/db/schema.ts
+  s_ef8cb3cdbe937c::t_f6eb421ba706c7 43,49
+  s_ef8cb3cdbe937c::t_eab456d1b909b7 1
+render.yaml
+  s_ef8cb3cdbe937c::t_8a66b1e65fc916 48-49,54-55
+  s_069a168317d1d5::t_0c00ee8631e948 1-47,50-53,56-67
+src/billing.ts
+  s_ef8cb3cdbe937c::t_30641425d7516a 56,64,66-68
+  s_ef8cb3cdbe937c::t_b942d2ae31c3b6 112,118
+  s_ef8cb3cdbe937c::t_911da17d083e5d 1,7-8,16-23,29-51
+  s_069a168317d1d5::t_08b9fa01cc4484 52
+src/channel-gate.ts
+  s_ef8cb3cdbe937c::t_6085ffa29ae613 25
+  s_ef8cb3cdbe937c::t_095e3308967376 58-59
+  s_ef8cb3cdbe937c::t_d0473d7c8e9450 4,11-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4f1cc40fcb55c3015e74a2d0e2d51158329de5e0",
+  "prompts": {},
+  "humans": {
+    "h_8dfeaef981cbe6": {
+      "author": "pritamscodee <codewithpritam29@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_069a168317d1d5": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d5181729fffeKuXeRVFsWQsLmo",
+        "model": "iceman-free"
+      },
+      "human_author": "pritamscodee <codewithpritam29@gmail.com>"
+    },
+    "s_ef8cb3cdbe937c": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d511b5ef3ffeAT7BW6y0Zoi2t1",
+        "model": "iceman-free"
+      },
+      "human_author": "pritamscodee <codewithpritam29@gmail.com>"
+    }
+  }
+}
