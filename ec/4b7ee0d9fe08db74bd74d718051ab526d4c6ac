@@ -1,0 +1,47 @@
+src/app.ts
+  s_069a168317d1d5::t_cbdb3246a1f17a 20
+  s_069a168317d1d5::t_d19fe1021cc25c 5
+AGENTS.md
+  s_069a168317d1d5::t_3daee0075a657f 19-20
+src/db/schema.ts
+  s_069a168317d1d5::t_e5f2d56c6ef8fd 47,52
+  s_069a168317d1d5::t_7366910ea28d8a 42
+src/telegram-webhook.ts
+  s_069a168317d1d5::t_13e89f11727cf0 59
+package.json
+  s_069a168317d1d5::t_939f0c71390bb8 2-37
+src/linq-webhook.ts
+  s_069a168317d1d5::t_29f94e35c73e2e 78
+src/channel-gate.ts
+  s_069a168317d1d5::t_4e2a6ad103f3ec 12
+  s_069a168317d1d5::t_612f894164c20a 59
+  s_069a168317d1d5::t_29204c104938e3 25
+src/billing.ts
+  s_069a168317d1d5::t_020aa5e108674c 7-9,19,22,25,32,35-56,58-91
+src/polar-webhook.ts
+  s_069a168317d1d5::t_83f8d9c7c49002 1-51,53,55-130
+  s_069a168317d1d5::t_f6b937c12a8fb8 52,54
+pnpm-lock.yaml
+  s_069a168317d1d5::t_d6acc61b46c416 1-5461
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ec4b7ee0d9fe08db74bd74d718051ab526d4c6ac",
+  "prompts": {},
+  "humans": {
+    "h_8dfeaef981cbe6": {
+      "author": "pritamscodee <codewithpritam29@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_069a168317d1d5": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d5181729fffeKuXeRVFsWQsLmo",
+        "model": "iceman-free"
+      },
+      "human_author": "pritamscodee <codewithpritam29@gmail.com>"
+    }
+  }
+}
