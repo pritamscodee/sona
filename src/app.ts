@@ -2,8 +2,8 @@ import * as Sentry from '@sentry/node'
 import { Hono } from 'hono'
 import { linkPage } from './link-page.js'
 import { linqWebhook } from './linq-webhook.js'
+import { polarWebhook } from './polar-webhook.js'
 import { telegramWebhook } from './telegram-webhook.js'
-import { xflowWebhook } from './xflow-webhook.js'
 
 const app = new Hono()
 
@@ -17,7 +17,7 @@ app.get('/', (c) => {
 
 app.route('/telegram/webhook', telegramWebhook)
 app.route('/linq/webhook', linqWebhook)
-app.route('/xflow/webhook', xflowWebhook)
+app.route('/polar/webhook', polarWebhook)
 app.route('/link', linkPage)
 
 export default app

@@ -39,14 +39,14 @@ export const linkTokens = pgTable("link_tokens", {
   usedAt: timestamp("used_at", { withTimezone: true }),
 });
 
-// Billing entitlement per auth user. Xflow is the payment gateway; status is updated by webhook
+// Billing entitlement per auth user. Polar is the payment gateway; status is updated by webhook
 // or manual confirmation.
 export const userBilling = pgTable("user_billing", {
   userId: text("user_id").primaryKey(),
   status: text("status", { enum: ["unpaid", "active"] }).notNull().default("unpaid"),
-  provider: text("provider").notNull().default("xflow"),
+  provider: text("provider").notNull().default("polar"),
   reference: text("reference"),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
-export type UserBilling = typeof userBilling.;
+export type UserBilling = typeof userBilling.$inferSelect;

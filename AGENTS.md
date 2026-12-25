@@ -16,8 +16,8 @@ Whenever a change touches a security-critical layer, run a Greptile review of th
 
 Security-critical layers in this app:
 
-- **Webhook ingress and verification**: `src/app.ts` routing, `src/telegram-webhook.ts`, `src/linq-webhook.ts`, `src/xflow-webhook.ts`, and `secretMatches` / signature checks in `src/channel-gate.ts`.
-- **Access gating / billing**: `src/channel-gate.ts` (who reaches the agent) and `src/billing.ts` (Xflow payment status/links).
+- **Webhook ingress and verification**: `src/app.ts` routing, `src/telegram-webhook.ts`, `src/linq-webhook.ts`, `src/polar-webhook.ts`, and `secretMatches` / signature checks in `src/channel-gate.ts`.
+- **Access gating / billing**: `src/channel-gate.ts` (who reaches the agent) and `src/billing.ts` (Polar payment status/checkout links).
 - **Identity and account linking**: `src/link-page.ts` (Neon Auth sign-in/link web flow), `src/trigger/link-account.ts` (link token creation + message), `src/db/channel-links.ts`, and the `channelIdentifiers`/`link_tokens`/`user_billing` tables in `src/db/schema.ts`.
 - **Agent tools with code execution or outbound access**: `src/trigger/computer-tools.ts` (Daytona sandbox, file transfer), `src/trigger/web-tools.ts`, and the tool wiring in `src/trigger/channel-agent.ts`.
 - **Outbound messaging**: `src/trigger/channel-messengers.ts`, `src/trigger/telegram-api.ts`, `src/trigger/linq-api.ts` (who a message is sent to).

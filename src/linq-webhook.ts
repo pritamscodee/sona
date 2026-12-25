@@ -75,7 +75,7 @@ export const linqWebhook = new Hono().post("/", async (c) => {
       return c.body(null, 200);
     case "payment_required":
       try {
-        await sendMessage(chatId, paymentMessage());
+        await sendMessage(chatId, await paymentMessage(gate.userId));
       } catch (error) {
         if (isOptedOutError(error)) return c.body(null, 200);
         Sentry.captureException(error);

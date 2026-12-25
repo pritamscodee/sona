@@ -56,7 +56,7 @@ export const telegramWebhook = new Hono().post("/", async (c) => {
     case "linking":
       return c.body(null, 200);
     case "payment_required":
-      return c.json({ method: "sendMessage", chat_id: message.chat.id, text: paymentMessage() });
+      return c.json({ method: "sendMessage", chat_id: message.chat.id, text: await paymentMessage(gate.userId) });
     case "allowed": {
       const forwarded = await forwardToTrigger({
         platform: "telegram",

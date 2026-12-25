@@ -9,7 +9,7 @@ import type { linkChannelAccount } from "./trigger/link-account.js";
 
 // What every channel webhook does once it has verified and parsed a platform's message: only
 // messages from users linked to a Better Auth (Neon Auth) account with active payment reach the
-// agent. Unlinked users are sent a sign-in link; unpaid users get a payment link.
+// agent. Unlinked users are sent a sign-in link; unpaid users get a Polar payment link.
 
 export const secretMatches = (received: string | undefined, expected: string | undefined) => {
   if (!received || !expected) return false;
@@ -22,7 +22,7 @@ export type GateResult =
   // An account-linking run is (or already was) messaging the user a sign-in link
   | { status: "linking" }
   // Linked, but payment is not active: the webhook replies with the payment link
-  | { status: "payment_required" }
+  | { status: "payment_required"; userId: string }
   | { status: "allowed"; userId: string };
 
 export const gateInbound = async ({
@@ -56,7 +56,7 @@ export const gateInbound = async ({
   Sentry.setUser({ id: link.userId });
   return (await hasActivePayment(link.userId))
     ? { status: "allowed", userId: link.userId }
-    : { status: "payment_required" };
+    : { status: "payment_required", userId: link.userId };
 };
 
 export { paymentMessage };
