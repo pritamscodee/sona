@@ -1,0 +1,24 @@
+src/trigger/telegram-api.ts
+  s_ef8cb3cdbe937c::t_176b3674adf52d 24-34,38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "88ff47fa9c680ee85205ce2ae2b1e960fe67df63",
+  "prompts": {},
+  "humans": {
+    "h_8dfeaef981cbe6": {
+      "author": "pritamscodee <codewithpritam29@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_ef8cb3cdbe937c": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d511b5ef3ffeAT7BW6y0Zoi2t1",
+        "model": "iceman-free"
+      },
+      "human_author": "pritamscodee <codewithpritam29@gmail.com>"
+    }
+  }
+}
