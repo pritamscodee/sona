@@ -16,8 +16,8 @@ Message it on Telegram or iMessage and it searches the web, works on a computer 
 [![Firecrawl](https://img.shields.io/badge/Firecrawl-FF4C00?style=for-the-badge)](https://cwa.run/firecrawl)
 [![Clerk](https://img.shields.io/badge/Clerk-6C47FF?style=for-the-badge&logo=clerk&logoColor=white)](https://cwa.run/clerk)
 [![Sentry](https://img.shields.io/badge/Sentry-362D59?style=for-the-badge&logo=sentry&logoColor=white)](https://cwa.run/sentry)
-[![Railway](https://img.shields.io/badge/Railway-0B0D0E?style=for-the-badge&logo=railway&logoColor=white)](https://cwa.run/railway)
-<a href="https://railway.com/deploy/personal-ai-assist-1?referralCode=ANTONIO&utm_medium=integration&utm_source=template&utm_campaign=generic"><img src="https://railway.com/button.svg" alt="Deploy on Railway" height="28" /></a>
+
+
 
 </div>
 
@@ -51,7 +51,7 @@ This project is a working version of that idea. You chat with it over Telegram o
 | [**Firecrawl**](https://cwa.run/firecrawl)   | Web search, page scraping and structured data sources for the agent          |
 | [**Clerk**](https://cwa.run/clerk)           | Sign in through an OAuth device flow and Billing for the Pro plan            |
 | [**Sentry**](https://cwa.run/sentry)         | Errors, logs, traces and AI monitoring from the server and every task run    |
-| [**Railway**](https://cwa.run/railway)       | Hosts the Hono server that receives the Telegram and iMessage webhooks       |
+| [**Render**](https://render.com) | Hosts the Hono server that receives the Telegram and iMessage webhooks |
 | [**Daytona**](https://cwa.run/daytona)       | One cloud sandbox per user with a shell and files                            |
 
 Also uses Hono, AI SDK 7, Drizzle ORM, the Telegram Bot API and [Linq](https://linqapp.com) for iMessage.
@@ -191,7 +191,7 @@ Send your bot a message, open the sign in link, subscribe to Pro and start chatt
 
 ## Deployment
 
-The tasks run on Trigger.dev and the server runs on Railway. Deploy the tasks first, because the server needs the URLs of their webhook endpoints.
+Deploy the tasks to Trigger.dev and the server to Render.
 
 **1. Deploy the tasks to Trigger.dev**
 
@@ -205,29 +205,33 @@ Add these to the production environment of your project in Trigger.dev:
 
 ```bash
 DATABASE_URL=
-CLERK_OAUTH_ISSUER=
-CLERK_OAUTH_CLIENT_ID=
-CLERK_OAUTH_CLIENT_SECRET=
+NEON_AUTH_BASE_URL=
 NEON_AI_GATEWAY_BASE_URL=
 NEON_AI_GATEWAY_TOKEN=
 TELEGRAM_BOT_TOKEN=
 DAYTONA_API_KEY=
 FIRECRAWL_API_KEY=
 
-# Optional, only if you use iMessage or Sentry
+# Optional, only if you use iMessage, Polar, or Sentry
 LINQ_API_V3_API_KEY=
 TRIGGER_SENTRY_DSN=
+POLAR_ACCESS_TOKEN=
+POLAR_WEBHOOK_SECRET=
 ```
 
-**3. Deploy the server to [Railway](https://cwa.run/railway)**
+**3. Deploy the server to Render**
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/personal-ai-assist-1?referralCode=ANTONIO&utm_medium=integration&utm_source=template&utm_campaign=generic)
+Connect this repo in Render (Blueprint) or create a Node web service:
 
-Fill in the variables it asks for. Use your Trigger.dev **production** secret key for `TRIGGER_SECRET_KEY`, and take the `TRIGGER_*_WEBHOOK_*` values from the production `telegram` and `linq` endpoints in Trigger.dev.
+- Build command: `pnpm install --frozen-lockfile && pnpm run build`
+- Start command: `pnpm start`
+- Health check: `/`
+
+Set the env vars from `.env` (use your Trigger.dev **production** secret key for `TRIGGER_SECRET_KEY`, and the production `TRIGGER_*_WEBHOOK_*` values from Trigger.dev).
 
 **4. Register the production webhooks**
 
-Run the `setWebhook` call from Getting started again with your Railway domain, and update the webhook URL in Linq.
+Run the `setWebhook` call from Getting started again with your Render domain, and update the webhook URL in Linq. Set your Polar webhook endpoint to `https://<your-render-domain>/polar/webhook`.
 
 ## Contributing
 

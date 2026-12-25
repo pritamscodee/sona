@@ -1,4 +1,4 @@
-import { pgTable, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
+import { integer, pgTable, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
 
 // Every chat platform the assistant is reachable on. `linq` is iMessage through Linq
 export const PLATFORMS = ["telegram", "linq"] as const;
@@ -40,12 +40,13 @@ export const linkTokens = pgTable("link_tokens", {
 });
 
 // Billing entitlement per auth user. Polar is the payment gateway; status is updated by webhook
-// or manual confirmation.
+// or manual confirmation. New users start with free credits; payment is required once credits run out.
 export const userBilling = pgTable("user_billing", {
   userId: text("user_id").primaryKey(),
   status: text("status", { enum: ["unpaid", "active"] }).notNull().default("unpaid"),
   provider: text("provider").notNull().default("polar"),
   reference: text("reference"),
+  credits: integer("credits").notNull().default(500),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 

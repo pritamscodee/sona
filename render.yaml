@@ -1,0 +1,67 @@
+services:
+  - type: web
+    name: sona-backend
+    runtime: node
+    plan: starter
+    buildCommand: pnpm install --frozen-lockfile && pnpm run build
+    startCommand: pnpm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_URL
+        sync: false
+      - key: NEON_AUTH_BASE_URL
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: TRIGGER_SECRET_KEY
+        sync: false
+      - key: TRIGGER_PROJECT_REF
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_WEBHOOK_SECRET
+        sync: false
+      - key: TRIGGER_TELEGRAM_WEBHOOK_URL
+        sync: false
+      - key: TRIGGER_TELEGRAM_WEBHOOK_SECRET
+        sync: false
+      - key: TRIGGER_LINQ_WEBHOOK_URL
+        sync: false
+      - key: TRIGGER_LINQ_WEBHOOK_SECRET
+        sync: false
+      - key: LINQ_API_V3_API_KEY
+        sync: false
+      - key: LINQ_WEBHOOK_SECRET
+        sync: false
+      - key: DAYTONA_API_KEY
+        sync: false
+      - key: FIRECRAWL_API_KEY
+        sync: false
+      - key: SENTRY_DSN
+        sync: false
+      - key: SENTRY_ENVIRONMENT
+        value: production
+      - key: TRIGGER_SENTRY_DSN
+        sync: false
+      - key: POLAR_ENVIRONMENT
+        value: production
+      - key: POLAR_SANDBOX
+        value: "false"
+      - key: POLAR_ORGANIZATION_ID
+        value: 20542d3f-ae33-4db2-8d65-ce8c9ef335b1
+      - key: POLAR_ACCESS_TOKEN
+        sync: false
+      - key: POLAR_PRODUCT_ID
+        sync: false
+      - key: POLAR_CHECKOUT_LINK
+        sync: false
+      - key: POLAR_WEBHOOK_SECRET
+        sync: false
+      - key: POLAR_SUCCESS_URL
+        sync: false

@@ -1,15 +1,16 @@
 import { timingSafeEqual } from "node:crypto";
 import * as Sentry from "@sentry/node";
 import { idempotencyKeys, tasks } from "@trigger.dev/sdk";
-import { hasActivePayment, paymentMessage } from "./billing.js";
+import { checkAndConsumeAccess, paymentMessage } from "./billing.js";
 import { findChannelLink, linkIdempotencyKey } from "./db/channel-links.js";
 import type { Platform } from "./db/schema.js";
 import { log } from "./log.js";
 import type { linkChannelAccount } from "./trigger/link-account.js";
 
 // What every channel webhook does once it has verified and parsed a platform's message: only
-// messages from users linked to a Better Auth (Neon Auth) account with active payment reach the
-// agent. Unlinked users are sent a sign-in link; unpaid users get a Polar payment link.
+// messages from users linked to a Better Auth (Neon Auth) account reach the agent.
+// New linked users get free credits; once credits run out (and no active payment), they get a Polar payment link.
+// Unlinked users are sent a sign-in link.
 
 export const secretMatches = (received: string | undefined, expected: string | undefined) => {
   if (!received || !expected) return false;
@@ -21,7 +22,7 @@ export const secretMatches = (received: string | undefined, expected: string | u
 export type GateResult =
   // An account-linking run is (or already was) messaging the user a sign-in link
   | { status: "linking" }
-  // Linked, but payment is not active: the webhook replies with the payment link
+  // Linked, but free credits are exhausted and no active payment: the webhook replies with the payment link
   | { status: "payment_required"; userId: string }
   | { status: "allowed"; userId: string };
 
@@ -54,7 +55,8 @@ export const gateInbound = async ({
 
   // Opaque auth user id only: attributes this request's logs, errors and spans to the user
   Sentry.setUser({ id: link.userId });
-  return (await hasActivePayment(link.userId))
+  const access = await checkAndConsumeAccess(link.userId);
+  return access.allowed
     ? { status: "allowed", userId: link.userId }
     : { status: "payment_required", userId: link.userId };
 };

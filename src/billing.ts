@@ -1,8 +1,10 @@
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { db } from "./db/index.js";
 import { userBilling } from "./db/schema.js";
 
 export type BillingStatus = "unpaid" | "active";
+
+const FREE_CREDITS = 500;
 
 const POLAR_API = process.env.POLAR_SANDBOX === "true"
   ? "https://sandbox-api.polar.sh/v1"
@@ -11,15 +13,47 @@ const POLAR_API = process.env.POLAR_SANDBOX === "true"
 export const getBilling = (userId: string) =>
   db.query.userBilling.findFirst({ where: eq(userBilling.userId, userId) });
 
+export const ensureBilling = async (userId: string) => {
+  await db
+    .insert(userBilling)
+    .values({ userId, status: "unpaid", provider: "polar", credits: FREE_CREDITS, updatedAt: new Date() })
+    .onConflictDoNothing();
+  return (await getBilling(userId))!;
+};
+
 export const hasActivePayment = async (userId: string) => {
   const row = await getBilling(userId);
   return row?.status === "active";
 };
 
+export type AccessDecision =
+  | { allowed: true; paid: boolean; credits: number }
+  | { allowed: false; paid: false; credits: number };
+
+// Paid users always pass. Otherwise users get FREE_CREDITS on first use and can continue until credits hit 0.
+export const checkAndConsumeAccess = async (userId: string): Promise<AccessDecision> => {
+  const row = await ensureBilling(userId);
+  if (row.status === "active") {
+    return { allowed: true, paid: true, credits: row.credits };
+  }
+  if (row.credits > 0) {
+    const [updated] = await db
+      .update(userBilling)
+      .set({ credits: sql`${userBilling.credits} - 1`, updatedAt: new Date() })
+      .where(sql`${userBilling.userId} = ${userId} and ${userBilling.status} = 'unpaid' and ${userBilling.credits} > 0`)
+      .returning({ credits: userBilling.credits });
+    if (updated) {
+      return { allowed: true, paid: false, credits: updated.credits };
+    }
+  }
+  const latest = await getBilling(userId);
+  return { allowed: false, paid: false, credits: latest?.credits ?? 0 };
+};
+
 export const markPaymentActive = async ({ userId, reference }: { userId: string; reference?: string }) => {
   await db
     .insert(userBilling)
-    .values({ userId, status: "active", provider: "polar", reference: reference ?? null, updatedAt: new Date() })
+    .values({ userId, status: "active", provider: "polar", reference: reference ?? null, credits: FREE_CREDITS, updatedAt: new Date() })
     .onConflictDoUpdate({
       target: userBilling.userId,
       set: { status: "active", provider: "polar", reference: reference ?? null, updatedAt: new Date() },
@@ -27,13 +61,11 @@ export const markPaymentActive = async ({ userId, reference }: { userId: string;
 };
 
 export const markPaymentUnpaid = async (userId: string) => {
+  await ensureBilling(userId);
   await db
-    .insert(userBilling)
-    .values({ userId, status: "unpaid", provider: "polar", updatedAt: new Date() })
-    .onConflictDoUpdate({
-      target: userBilling.userId,
-      set: { status: "unpaid", provider: "polar", updatedAt: new Date() },
-    });
+    .update(userBilling)
+    .set({ status: "unpaid", provider: "polar", updatedAt: new Date() })
+    .where(eq(userBilling.userId, userId));
 };
 
 export const createPaymentLink = async (userId: string) => {
@@ -77,13 +109,13 @@ export const paymentMessage = async (userId: string) => {
   const link = await createPaymentLink(userId).catch(() => null);
   if (!link) {
     return [
-      "To continue using the assistant, please complete payment.",
+      "You've used your free credits. To continue using the assistant, please complete payment.",
       "",
       "Payment link is not configured yet. Please contact support.",
     ].join("\n");
   }
   return [
-    "To continue using the assistant, please complete payment.",
+    "You've used your free credits. To continue using the assistant, please complete payment.",
     "",
     `Pay here: ${link}`,
     "",
