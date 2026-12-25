@@ -231,10 +231,4 @@ Run the `setWebhook` call from Getting started again with your Railway domain, a
 
 ## Contributing
 
-Issues and pull requests are welcome. Run `npm run build` before opening one. Changes to webhooks, access gating, account linking, agent tools or secrets get a [Greptile](https://cwa.run/greptile) review first. `AGENTS.md` lists the files that count.
 
-<div align="center">
-
-Built by [Code With Antonio](https://www.codewithantonio.com)
-
-</div>
