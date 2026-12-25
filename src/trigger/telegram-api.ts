@@ -21,10 +21,21 @@ const callApi = async <T>(method: string, body: FormData | Record<string, unknow
   return result;
 };
 
+// Telegram plain text shows markdown markers literally; normalize common LLM markdown for readability.
+const toTelegramText = (text: string) =>
+  text
+    .replace(/\r\n/g, "\n")
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/\*\*(.+?)\*\*/g, "$1")
+    .replace(/__(.+?)__/g, "$1")
+    .replace(/`([^`\n]+)`/g, "$1")
+    .replace(/^\s*[-*]\s+/gm, "• ")
+    .trim();
+
 export const sendMessage = async (chatId: number, text: string) => {
   const { message_id } = await callApi<{ message_id: number }>("sendMessage", {
     chat_id: chatId,
-    text,
+    text: toTelegramText(text),
   });
   return message_id;
 };
