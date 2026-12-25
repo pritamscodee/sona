@@ -1,0 +1,37 @@
+neon.ts
+  s_069a168317d1d5::t_3eba769f6c14dc 1-21
+package.json
+  s_069a168317d1d5::t_3096aa9b7a00b3 1-37
+src/billing.ts
+  s_069a168317d1d5::t_3b4bb8ae3a3dc5 1-51
+src/db/schema.ts
+  s_069a168317d1d5::t_28efc821ec12d0 1-52
+src/link-page.ts
+  s_069a168317d1d5::t_cb3f5ba9ee0a87 1-130
+src/trigger/link-account.ts
+  s_069a168317d1d5::t_9610d31653a575 1-58
+src/trigger/linq.ts
+  s_069a168317d1d5::t_173835a7fed900 1-155
+src/trigger/model.ts
+  s_069a168317d1d5::t_1e749677d370e9 1-8
+src/trigger/telegram.ts
+  s_069a168317d1d5::t_b8a6506e1a2c77 1-165
+src/xflow-webhook.ts
+  s_069a168317d1d5::t_9e76d6aaaca15b 1-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "453cebfb175098c4b47c7f7325dbf4c8c853d4ae",
+  "prompts": {},
+  "sessions": {
+    "s_069a168317d1d5": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d5181729fffeKuXeRVFsWQsLmo",
+        "model": "iceman-free"
+      },
+      "human_author": "pritamscodee <codewithpritam29@gmail.com>"
+    }
+  }
+}
